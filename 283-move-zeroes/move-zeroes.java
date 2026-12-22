@@ -1,17 +1,19 @@
 class Solution {
     public void moveZeroes(int[] nums) {
+        int n = nums.length;
+
         int p1 = 0;
 
-        for(int p2=0; p2<nums.length; p2++){
-
-            if(nums[p2] != 0){
-                if(nums[p1] != nums[p2]){
-                    int temp = nums[p1];
-                    nums[p1] = nums[p2];
-                    nums[p2] = temp;
+        for(int i= 0; i<n; i++){
+            if(nums[i] != 0){
+                if(nums[i] != nums[p1]){
+                    int temp = nums[i];
+                    nums[i] = nums[p1];
+                    nums[p1] = temp;
                 }
                 p1++;
             }
+            
         }
     }
 }
