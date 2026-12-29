@@ -1,17 +1,14 @@
 class Solution {
     public int singleNumber(int[] nums) {
-
         HashMap<Integer, Integer> map = new HashMap<>();
-
-        for(int num : nums){
-            // getOrDefault: returns current count if num is present, or 0 to avoid NullPointerException
-           map.put(num, map.getOrDefault(num, 0) + 1);   
-
+        // getOrDefault: returns current count if num is present, or 0 to avoid NullPointerException
+        for(int i=0; i<nums.length; i++){
+            map.put(nums[i], map.getOrDefault(nums[i], 0)+1);
         }
 
-        for(HashMap.Entry<Integer, Integer> entry : map.entrySet()){
-            if(entry.getValue() == 1){          //getValue = count
-                return entry.getKey();            // getKey = actual array element
+        for(int i=0; i<nums.length; i++){
+            if(map.get(nums[i]) == 1){
+                return nums[i];
             }
         }
         return -1;
