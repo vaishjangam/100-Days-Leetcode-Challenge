@@ -3,21 +3,29 @@ class Solution {
         int m = nums1.length;
         int n = nums2.length;
 
-        boolean[] visited = new boolean[n];
-        int[] ans = new int[Math.min(m, n)];
+        int i=0;
+        int j=0;
+
+        int[] res = new int[Math.min(nums1.length, nums2.length)];
         int k = 0;
 
-        for(int i=0; i<m; i++){
-            for(int j=0; j<n; j++){
-                if(nums1[i] == nums2[j] && !visited[j]){
-                    ans[k] = nums1[i];
-                    k++;
-                    visited[j] = true;
-                    break;
-                } 
+        Arrays.sort(nums1);
+        Arrays.sort(nums2);
+        while( i<m && j<n ){
+            if(nums1[i] == nums2[j]){
+                res[k] = nums1[i];
+                i++;
+                j++;
+                k++;
+            }else if(nums1[i] < nums2[j]){
+                i++;
+            }else{
+                j++;
             }
+
         }
 
-        return java.util.Arrays.copyOf(ans, k);
+        return java.util.Arrays.copyOf(res, k);
+
     }
 }
